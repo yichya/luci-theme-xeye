@@ -30,6 +30,10 @@ first installation. It can also be selected at runtime in
 - `htdocs/luci-static/resources/menu-xeye.js` - top menu and sidebar renderer
 - `root/etc/uci-defaults/30_luci-theme-xeye` - theme registration
 
+## License
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
+
 ## AI-assisted development
 
 Development of this theme is assisted by [OpenCode](https://opencode.ai)
