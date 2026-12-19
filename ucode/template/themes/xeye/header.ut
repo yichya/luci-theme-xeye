@@ -1,0 +1,89 @@
+{#
+ LuCI xeye theme
+ Based on the original LuCI XEyE theme, ported to the ucode theme API.
+ Licensed to the public under the Apache License 2.0.
+-#}
+
+{%
+	import { getuid, getspnam } from 'luci.core';
+
+	const boardinfo = ubus.call('system', 'board') ?? {};
+	const hostname = boardinfo.hostname ?? '?';
+
+	http.prepare_content('text/html; charset=UTF-8');
+-%}
+<!DOCTYPE html>
+<html lang="{{ dispatcher.lang }}">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=1280">
+	<title>{{ striptags(`${hostname}${(!blank_page && dispatched?.title) ? ` - ${_(dispatched.title)}` : ''} - LuCI`) }}</title>
+	<link rel="stylesheet" href="{{ media }}/cascade.css">
+{% if (dispatched?.css): %}
+	<link rel="stylesheet" href="{{ resource }}/{{ dispatched.css }}">
+{% endif %}
+{% if (css): %}
+	<style>{{ css }}</style>
+{% endif %}
+	<script src="{{ dispatcher.build_url('admin/translations', dispatcher.lang) }}"></script>
+	<script src="{{ resource }}/cbi.js"></script>
+</head>
+<body class="lang_{{ dispatcher.lang }}{{ blank_page ? ' loginpage' : '' }}" data-page="{{ entityencode(join('-', length(ctx.request_path ?? []) ? ctx.request_path : (ctx.path ?? [])), true) }}">
+<div id="bodydiv">
+
+<p class="skiplink">
+<span id="skiplink1"><a href="#navigation">{{ _('Skip to navigation') }}</a></span>
+<span id="skiplink2"><a href="#content">{{ _('Skip to content') }}</a></span>
+</p>
+
+<div id="menubar">
+<div style="width:839px;height:0px;padding:0;margin:0;"></div>
+<h2 class="navigation"><a id="navigation" name="navigation">{{ _('Navigation') }}</a></h2>
+
+<div class="hostinfo">
+	{{ version.distversion }} | Powered by {{ version.luciname }} ({{ version.luciversion }})
+</div>
+
+<div id="savemenu">
+{% if (!blank_page): %}
+	<div id="indicators"></div>
+	<span class="menubar-sep">|</span>
+	<a class="menubar-logout" href="{{ dispatcher.build_url('admin/logout') }}">{{ _('Log out') }}</a>
+{% endif %}
+</div>
+
+<div class="clear"></div>
+</div>
+
+<div id="banner">
+<div style="width:813px;height:0px;padding:0;margin:0;"></div><span id="logo">{{ hostname }}</span>
+</div>
+<noscript>
+	<div class="errorbox">
+	<strong>{{ _('JavaScript required!') }}</strong><br>
+	{{ _('You must enable JavaScript in your browser or LuCI will not work properly.') }}
+	</div>
+</noscript>
+
+{% if (!blank_page && getuid() == 0 && getspnam('root')?.pwdp === ''): %}
+<div class="errorbox">
+	<strong>{{ _('No password set!') }}</strong><br>
+	{{ _('There is no password set on this router. Please configure a root password to protect the web interface.') }}
+	<a href="{{ dispatcher.build_url('admin/system/admin') }}">{{ _('Go to password configuration...') }}</a>
+</div>
+{% endif %}
+
+<table id="maincontainer" cellspacing="13">
+	<tr id="maintr">
+{% if (!blank_page): %}
+	<td valign="top" width="1%">
+		<div id="tabmenu">
+		<div class="tabmenu1">
+		<ul id="tabmenu-list" class="tabmenu l1"></ul>
+		</div>
+		</div>
+	</td>
+{% endif %}
+	<td valign="top">
+		<div style="height:0;width:600px;"></div>
+		<div id="maincontent" class="maincontent">

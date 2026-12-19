@@ -1,0 +1,2344 @@
+@charset "utf-8";
+
+:root {
+    --font-sans: Helvetica Neue, Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+    --font-mono: Monaco, Andale Mono, Courier New, ui-monospace, monospace;
+    --cbi-line: #aaaaaa;
+    --cbi-page-bg: #ededed;
+    --cbi-input-width: 20em;
+    --cbi-tab-overhang: 2px;
+    --cbi-tab-gap: 5px;
+    --cbi-tab-gap-nested: calc(var(--cbi-tab-gap) - 1px);
+    --cbi-tab-content-gap: 0.5em;
+    --cbi-tab-cover: #ffffff;
+}
+
+html {
+    min-height: 100%;
+    height: auto;
+}
+
+body {
+    color: #ffffff;
+    background-color: #122;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 100%;
+    padding-bottom: 70px;
+    min-width: 1280px;
+}
+
+#logo {
+    font-size: 40px;
+    line-height: 60px;
+    width: 600px;
+    display: block;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* Keep the page wrapper from clipping dropdown menus and other overlays */
+#bodydiv {
+    margin: 0 20px;
+    background: white;
+    overflow: visible;
+}
+
+#banner {
+    height: 70px;
+    background: #2f3d40;
+    padding: 13px;
+    width: auto;
+}
+
+.table {
+    display: table;
+    width: 100%;
+    position: relative;
+    border-collapse: collapse;
+    margin: 0.5em 0;
+}
+
+/* Keep every table row at least as tall as a badge row (26.38px rounded up) */
+.table .tr {
+    height: 27px;
+}
+
+.tr {
+    display: table-row;
+}
+
+.thead {
+    display: table-header-group;
+}
+
+.tbody {
+    display: table-row-group;
+}
+
+.tfoot {
+    display: table-footer-group;
+}
+
+.td, .th {
+    display: table-cell;
+}
+
+.th {
+    font-weight: bold;
+}
+
+.table[width="33%"], .th[width="33%"], .td[width="33%"] {
+    width: 33%;
+}
+
+.table[width="100%"], .th[width="100%"], .td[width="100%"] {
+    width: 100%;
+}
+
+.col-1 {
+    flex: 1 1 30px;
+}
+
+.col-2 {
+    flex: 2 2 60px;
+}
+
+.col-3 {
+    flex: 3 3 90px;
+}
+
+.col-4 {
+    flex: 4 4 120px;
+}
+
+.col-5 {
+    flex: 5 5 150px;
+}
+
+.col-6 {
+    flex: 6 6 180px;
+}
+
+.col-7 {
+    flex: 7 7 210px;
+}
+
+.col-8 {
+    flex: 8 8 240px;
+}
+
+.col-9 {
+    flex: 9 9 270px;
+}
+
+.col-10 {
+    flex: 10 10 300px;
+}
+
+.tr.placeholder {
+    height: 3.5em;
+}
+
+.tr.placeholder > .td {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    text-align: center;
+    line-height: 3em;
+}
+
+.nowrap, small {
+    white-space: nowrap;
+}
+
+a img {
+    border: none;
+}
+
+#tabmenu {
+    width: 200px;
+}
+
+ul.tabmenu {
+    width: 200px;
+    height: 100%;
+    float: left;
+    clear: both;
+    display: block;
+    font-size: 12px;
+}
+
+div.tabmenu1 {
+    float: left;
+    background-color: #2f3d40;
+    border: 1px solid #7a9bAc;
+}
+
+ul.tabmenu li {
+    display: block;
+    overflow: hidden;
+    height: 24px;
+}
+
+ul.tabmenu li a {
+    text-decoration: none;
+    color: #FFFFFF;
+    display: block;
+    padding: 0;
+    margin: 0;
+    line-height: 23px;
+    font-size: 12px;
+    border-bottom: 1px solid #999999;
+}
+
+.tabmenu-lv1 {
+    background: #1f2d30;
+}
+
+ul.tabmenu li a:hover {
+    background: #5a757c;
+}
+
+abbr, acronym {
+    font-style: normal;
+    font-variant: normal;
+}
+
+abbr[title], acronym[title] {
+    border-bottom: 1px dotted;
+    cursor: help;
+}
+
+a:link abbr[title], a:visited abbr[title], a:link acronym[title], a:visited acronym[title] {
+    cursor: pointer;
+}
+
+code, pre {
+    font-family: var(--font-mono);
+    white-space: pre;
+}
+
+:where(#maincontent, #modal_overlay) ul {
+    margin-left: 2em;
+}
+
+.maincontent {
+    width: auto;
+    max-width: auto;
+    height: auto;
+    display: block;
+    overflow: visible;
+    padding: 0.5em;
+    background: var(--cbi-page-bg);
+    color: #000000;
+    font-size: 100%;
+}
+
+:is(.maincontent, .modal, div.cbi-value)::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+.warning {
+    color: red;
+    background-color: white;
+    font-weight: bold;
+}
+
+/* Warning boxes: shared appearance for the floating toast and modal warnings */
+#maincontent > .alert-message,
+.modal .alert-message.warning {
+    border: 1px solid #ed5;
+    background: #fe9;
+    color: #650;
+    font-weight: normal;
+    padding: .5em .75em;
+    box-sizing: border-box;
+}
+
+/* Top-level notifications: floating toast at the top of the viewport */
+#maincontent > .alert-message {
+    position: fixed;
+    top: 12px;
+    left: 0;
+    right: 0;
+    z-index: 1200;
+    width: 760px;
+    max-width: calc(100vw - 40px);
+    margin: 0 auto;
+    align-items: center;
+    gap: .75em;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    transition: opacity .125s ease-in;
+}
+
+#maincontent > .alert-message p,
+.modal .alert-message.warning p {
+    margin: 0;
+}
+
+#maincontent > .alert-message.fade-out {
+    opacity: 0;
+}
+
+@starting-style {
+    #maincontent > .alert-message {
+        opacity: 0;
+    }
+}
+
+.clear {
+    clear: both;
+}
+
+.skiplink, .navigation, .hidden {
+    position: absolute;
+    left: -1000px;
+    top: -1000px;
+    width: 0px;
+    height: 0px;
+    overflow: hidden;
+    display: inline;
+}
+
+.error {
+    color: #ff0000;
+    background-color: white;
+}
+
+div.hostinfo {
+    float: left;
+    margin: 0;
+    padding: 5px;
+    width: 626px;
+    display: block;
+    font-size: 12px;
+}
+
+.lang_he div.hostinfo {
+    float: right;
+}
+
+#menubar {
+    width: 100%;
+    background: #000000;
+    color: #ffffff;
+    height: 25px;
+}
+
+#menubar .warning {
+    color: red;
+    background-color: #557788;
+}
+
+html #menubar a:link, html #menubar a:visited {
+    position: relative;
+    display: block;
+    padding: 0.5em;
+    background: #000000;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+html #menubar a:link:hover, html #menubar a:visited:hover, html #menubar a:link:active, html #menubar a:visited:active, #menubar a:link:focus, #menubar a:visited:focus,
+html #menubar a:link.active, html #menubar a:visited.active, html #menubar a:link.preactive, html #menubar a:visited.preactive {
+    background: #000000;
+    color: #ffff00;
+    font-weight: bold;
+}
+
+html #menubar a:link.warning, html #menubar a:visited.warning {
+    background: #000000;
+    color: red;
+    font-weight: bold;
+}
+
+#savemenu {
+    float: right;
+    display: flex;
+    align-items: center;
+    height: 25px;
+    padding-right: 5px;
+    line-height: 25px;
+}
+
+#savemenu #indicators {
+    display: flex;
+    align-items: center;
+}
+
+#savemenu #indicators:empty {
+    display: none;
+}
+
+#savemenu #indicators:empty + .menubar-sep {
+    display: none;
+}
+
+#savemenu #indicators:empty ~ .menubar-logout {
+    padding-left: 0;
+}
+
+#savemenu #indicators span,
+#savemenu .menubar-sep,
+#menubar #savemenu .menubar-logout {
+    color: #ffffff;
+    font-size: 12px;
+}
+
+#savemenu #indicators span {
+    display: inline-block;
+    padding: 0 3px 0 8px;
+    cursor: pointer;
+}
+
+#savemenu #indicators span + span {
+    padding-left: 0;
+}
+
+#savemenu #indicators span + span::before {
+    content: "|";
+    display: inline-block;
+    margin-right: 3px;
+    color: #ffffff;
+    font-weight: normal;
+}
+
+#savemenu #indicators span[data-style="active"] {
+    color: #ffff00;
+    font-weight: bold;
+}
+
+#savemenu #indicators span[data-clickable] {
+    text-decoration: underline;
+}
+
+#menubar #savemenu .menubar-logout {
+    display: inline-block;
+    position: static;
+    height: 25px;
+    padding: 0 0 0 3px;
+    background: transparent;
+    font-weight: bold;
+    line-height: 25px;
+    text-decoration: underline;
+}
+
+#menubar #savemenu .menubar-logout:hover,
+#menubar #savemenu .menubar-logout:focus {
+    background: transparent;
+    color: #ffff00;
+    text-decoration: underline;
+}
+
+textarea#syslog {
+    width: 98%;
+    min-height: 500px;
+    padding: 5px;
+    font-family: "PT Mono", Consolas, monospace;
+}
+
+#maincontainer {
+    clear: both;
+    width: 100%;
+}
+
+:is(.maincontent, .modal) h2 {
+    font-size: 150%;
+    font-family: var(--font-sans);
+    font-weight: bold;
+    margin: 0.25em 0 0.7em 0;
+    border-bottom: 1px solid;
+    padding-top: 10px;
+    padding-bottom: 4px;
+}
+
+:is(.maincontent, .modal) h3 {
+    margin: 0.5em 0 1.1em 0;
+    font-size: 125%;
+    font-weight: bold;
+    font-style: italic;
+    font-family: var(--font-sans);
+    color: #27408B;
+}
+
+:is(.maincontent, .modal) p {
+    margin-bottom: 1em;
+}
+
+.cbi-section {
+    margin-bottom: 0.5em;
+    padding: 0 1em;
+    border: 1px solid var(--cbi-line);
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.cbi-section ul,
+.cbi-filebrowser > ul {
+    list-style-type: none;
+}
+
+.cbi-section legend {
+    font-size: 110%;
+    font-weight: bold;
+    height: 25px;
+    line-height: 20px;
+    padding: 0 5px;
+    background-color: transparent;
+    color: #555555;
+}
+
+.cbi-section h2 {
+    margin: 0em 0 0.5em -0.5em;
+}
+
+.cbi-section h3 {
+    text-decoration: none;
+    font-weight: bold;
+    font-style: normal;
+    font-size: 15px;
+    line-height: 1.3;
+    color: #333333;
+    margin: 0.25em 0;
+}
+
+.cbi-section-descr {
+    margin-bottom: 0.5em;
+    font-size: 95%;
+}
+
+.cbi-title-ref {
+    color: inherit;
+    text-decoration: none;
+    background-color: inherit;
+}
+
+ul.cbi-apply {
+    font-size: 90%;
+}
+
+input:-webkit-input-placeholder,
+input:-moz-input-placeholder {
+    color: #AAAAAA;
+}
+
+input, textarea {
+    background: #eeeeee;
+    color: #000000;
+    border-width: 1px;
+    border-color: #000000;
+}
+
+input[type=image] {
+    cursor: pointer;
+    border: none;
+}
+
+input:focus, input:hover, select:focus, select:hover, textarea:focus, textarea:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+select, input[type=text], input[type=password] {
+    width: var(--cbi-input-width);
+}
+
+.cbi-value-field .cbi-button {
+    display: inline-block;
+    line-height: 13pt;
+}
+
+/* Input helper buttons sit outside the input like the add (+) button */
+.cbi-value-field div:has(> input + button.cbi-button-neutral) {
+    display: flex;
+    align-items: center;
+}
+
+.cbi-value-field div:has(> input + button.cbi-button-neutral) > input {
+    margin: 0;
+}
+
+td select, td input[type=text], td input[type=password] {
+    width: 70%;
+    margin: 1px 0;
+}
+
+.cbi-input-user, .cbi-input-password {
+    background-color: inherit;
+    color: #000000;
+}
+
+.cbi-input-invalid {
+    color: #FF0000;
+    border-color: #FF0000;
+}
+
+div.cbi-section-remove input {
+    border-bottom: none;
+}
+
+textarea {
+    margin-left: -1px;
+    font-family: monospace;
+}
+
+.cbi-page-actions .cbi-button-apply, .cbi-page-actions .cbi-button-negative,
+.cbi-page-actions .cbi-button-save, .cbi-page-actions .cbi-button-reset,
+.cbi-page-actions .cbi-dropdown {
+    float: right;
+    margin-left: 0.5em;
+}
+
+table td, table th {
+    color: #000000;
+}
+
+.table .td, .table .th {
+    color: #000000;
+    padding: .35em .5em;
+    vertical-align: middle;
+    text-align: left;
+}
+
+.table.smalltext {
+    background: #f5f5f5;
+    color: #000000;
+    font-size: 90%;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    border-collapse: collapse;
+}
+
+.table.smalltext .tr:hover .td {
+    background-color: #bbddee;
+    color: #000000;
+}
+
+.table.smalltext .tr .th {
+    padding: 0 0.25em;
+}
+
+.table.smalltext .tr .td {
+    padding: 0 0.25em;
+}
+
+.cbi-rowstyle-1 {
+    color: #000000;
+    background: #ffffff;
+}
+
+.cbi-section .cbi-rowstyle-1 h3 {
+    background-color: #ffffff;
+    color: #555555;
+}
+
+.cbi-rowstyle-2 {
+    color: #000000;
+    background: #f2f2f2;
+}
+
+div.cbi-value {
+    clear: left;
+    overflow: visible;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--cbi-line);
+}
+
+div.cbi-value:hover {
+    background: #f8f8f8;
+    color: #000000;
+}
+
+.cbi-value-title {
+    word-wrap: normal;
+    word-break: keep-all;
+    float: left;
+    width: 26%;
+    line-height: 1.8em;
+    padding-left: 5px;
+    position: relative;
+    top: 3px;
+}
+
+.cbi-value-field {
+    width: 70%;
+    margin-left: 0;
+    padding: 0.25em 0;
+}
+
+.cbi-value > .cbi-value-field {
+    float: left;
+}
+
+.td.cbi-value-field {
+    width: auto;
+    align-self: center;
+    vertical-align: middle;
+}
+
+div.cbi-value-description {
+    position: relative;
+    display: block;
+    margin: .25em 0 0 1.25em;
+    font-size: 90%;
+}
+
+div.cbi-value-description:not(:empty)::before {
+    --help-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><path d='M10 0A10 10 0 000 10a10 10 0 0010 10 10 10 0 0010-10A10 10 0 0010 0zm1 17H9v-2h2v2zm2.1-7.7l-.9.9c-.8.7-1.2 1.3-1.2 2.8H9v-.5c0-1.1.4-2.1 1.2-2.8l1.2-1.3c.4-.3.6-.8.6-1.4a2 2 0 00-2-2 2 2 0 00-2 2H6a4 4 0 014-4 4 4 0 014 4c0 .9-.4 1.7-.9 2.3z'/></svg>");
+    position: absolute;
+    left: -1.25em;
+    content: "\a0";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-right: .25em;
+    background: #5a757c;
+    mask-image: var(--help-icon);
+    mask-size: cover;
+    -webkit-mask-image: var(--help-icon);
+    -webkit-mask-size: cover;
+}
+
+div.cbi-section-create {
+    clear: left;
+    white-space: nowrap;
+    vertical-align: top;
+}
+
+div.cbi-section-create .cbi-button,
+.cbi-dynlist > .add-item > .cbi-button,
+.cbi-value-field div:has(> input + button.cbi-button-neutral) > button.cbi-button-neutral {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    min-height: 24px;
+    padding: 0 9px;
+    box-sizing: border-box;
+}
+
+div.cbi-section-create .cbi-button {
+    margin: 3px 3px 3px 0;
+}
+
+/* Section creation controls: place the input and button side by side */
+div.cbi-section-create:has(input) {
+    display: inline-flex;
+    align-items: center;
+    margin: -3px;
+}
+
+/* Direct input + button rows lose the wrapper margin, keep a 3px gap */
+div.cbi-section-create:has(> input) {
+    gap: 3px;
+}
+
+div.cbi-section-create:has(input) > * {
+    flex: 1 1 auto;
+    margin: 3px;
+}
+
+div.cbi-section-create:has(input.cbi-section-create-name) > * > input.cbi-section-create-name {
+    width: 100%;
+    margin-right: 0;
+}
+
+div.cbi-section-create:has(> input) > input[type="text"] {
+    width: var(--cbi-input-width);
+    margin-right: 0;
+}
+
+/* Filter select sits on the same row as the following search controls */
+.cbi-section > select:has(+ .cbi-section-create input) {
+    width: var(--cbi-input-width);
+    margin: 0 6px 0 0;
+    vertical-align: middle;
+}
+
+/* Give sections hosting an inline filter/search row bottom breathing room */
+.cbi-section:has(> select + .cbi-section-create input) {
+    padding-bottom: var(--cbi-tab-content-gap);
+}
+
+div.cbi-map-descr {
+    margin-bottom: 1em;
+}
+
+div.cbi-optionals {
+    padding: 0.25em;
+    border-bottom: 1px dotted #bbbbbb;
+}
+
+div.cbi-section-remove {
+    float: right;
+}
+
+.cbi-section-node {
+    clear: both;
+    border: 1px solid var(--cbi-line);
+    border-bottom: none;
+}
+
+.cbi-section-node table div {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.cbi-section-node div.cbi-section-table-row {
+    margin: 0.25em;
+}
+
+.table.cbi-section-table {
+    width: 100%;
+    font-size: 95%;
+}
+
+.table.cbi-section-table .th, .table.cbi-section-table .td {
+    text-align: left;
+    max-width: 60em;
+}
+
+.tr.cbi-section-table-descr .th {
+    font-weight: normal;
+    font-size: 90%;
+}
+
+.table .td.cbi-section-table-optionals {
+    text-align: left;
+    padding-top: 1em;
+}
+
+/* Right-align action columns and keep the buttons compactly grouped */
+.table .td.cbi-section-actions {
+    text-align: right;
+    width: 1%;
+    white-space: nowrap;
+}
+
+.table .td.cbi-section-actions > * {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.table .td.cbi-section-actions > :not(.cbi-dropdown) > *,
+.table .td.cbi-section-actions > * > form > * {
+    flex: 0 0 auto;
+    margin: 0 1px;
+}
+
+.table .td.cbi-section-actions > * > form {
+    display: inline-flex;
+    margin: 0;
+}
+
+div.cbi-error {
+    font-size: 95%;
+    font-weight: bold;
+    color: #ff0000;
+    background-color: #ffffff;
+}
+
+.td.cbi-value-error {
+    border-color: red;
+}
+
+.cbi-value-error input, .cbi-value-error select {
+    color: red;
+    background-color: #ffcccc;
+}
+
+.cbi-section-error {
+    color: red;
+    background-color: white;
+    font-size: 95%;
+    border: 1px dotted red;
+    margin: 3px;
+    padding: 3px;
+}
+
+ul.cbi-tabmenu {
+    padding: 3px 0;
+    margin-bottom: 1px;
+    margin-left: 0;
+    line-height: 12px;
+    list-style-type: none;
+}
+
+ul.cbi-tabmenu li.cbi-tab, ul.cbi-tabmenu li.cbi-tab-disabled {
+    display: inline;
+    margin: 0;
+}
+
+ul.cbi-tabmenu li.cbi-tab a, ul.cbi-tabmenu li.cbi-tab-disabled a {
+    text-decoration: none;
+    padding: 3px 7px;
+    margin-right: 3px;
+    border: 1px outset #000000;
+    border-bottom: none;
+    background-color: #EEEEEE;
+    color: #BBBBBB;
+}
+
+ul.cbi-tabmenu li a:hover {
+    color: #000000;
+}
+
+ul.cbi-tabmenu li.cbi-tab a {
+    position: relative;
+    top: 1px;
+    z-index: 1;
+    padding-top: 4px;
+    color: #000000;
+    background-color: #FFFFFF;
+}
+
+div.cbi-tab-descr {
+    border-bottom: 1px solid #CCCCCC;
+    margin: 0.25em 0.25em 0;
+    padding: 0.5em;
+}
+
+/* Channel analysis: move the tab row down onto the graph frame */
+.cbi-title-section + div > ul.cbi-tabmenu {
+    position: relative;
+    top: 12px;
+}
+
+/* Match the graph frame border to the tab borders */
+#channel_graph {
+    border: 1px solid #a8a8a8 !important;
+}
+
+.zone-forwards .zone-src, .zone-forwards .zone-dest {
+    display: inline-block;
+}
+
+.left, .left::before, .left::after {
+    text-align: left !important;
+}
+
+.right, .right::before, .right::after {
+    text-align: right !important;
+}
+
+.center, .center::before, .center::after {
+    text-align: center !important;
+}
+
+.top, .top::before, .top::after {
+    vertical-align: top !important;
+}
+
+.middle, .middle::before, .middle::after {
+    vertical-align: middle !important;
+}
+
+.bottom, .bottom::before, .bottom::after {
+    vertical-align: bottom !important;
+}
+
+.td.top {
+    align-self: flex-start;
+    vertical-align: top;
+}
+
+.td.middle {
+    align-self: center;
+    vertical-align: middle;
+}
+
+.td.bottom {
+    align-self: flex-end;
+    vertical-align: bottom;
+}
+
+.luci {
+    position: static;
+    text-align: right;
+    padding: 0.5em;
+    color: #666666;
+}
+
+.luci a:link, .luci a:visited {
+    background-color: transparent;
+    color: #666666;
+    text-decoration: none;
+    font-size: 70%;
+}
+
+.inline {
+    display: inline;
+}
+
+.error500 {
+    white-space: normal;
+    border: 1px dotted #ff0000;
+    background-color: #ffffff;
+    color: #000000;
+    padding: 0.5em;
+}
+
+.errorbox {
+    border: 1px solid #FF0000;
+    background-color: #FFCCCC;
+    padding: 5px;
+    margin-bottom: 5px;
+}
+
+.ifacebox {
+    display: inline-flex;
+    align-content: center;
+    flex-direction: column;
+    border: 1px solid #ccc;
+    margin: 0;
+    padding: 0;
+    min-width: 100px;
+    background: #fff;
+    text-align: center;
+}
+
+/* Interface boxes and device badges: keep device icons uniformly sized */
+.ifacebox-body .cbi-tooltip-container > img,
+.ifacebadge > .cbi-tooltip-container > img,
+.cbi-tooltip.ifacebadge.large > img {
+    width: 32px;
+    height: 32px;
+}
+
+.ifacebadge > .cbi-tooltip-container + span {
+    margin-left: 4px;
+}
+
+.ifacebadge {
+    display: inline-block;
+    align-items: center;
+    border: 1px solid #ccc;
+    padding: 2px;
+    background: #fff;
+    color: #000000;
+}
+
+.ifacebox-head {
+    background: #eee;
+}
+
+.ifacebox-head.active {
+    background: #90c0e0;
+}
+
+.ifacebadge > * {
+    align-self: flex-start;
+}
+
+.ifacebadge > img, .ifacebadge > em {
+    margin-right: 5px;
+    display: inline-block;
+    height: 16px;
+}
+
+/* A sole em label is plain text, not an icon placeholder */
+.ifacebadge > em:only-child {
+    display: inline;
+    height: auto;
+    margin-right: 0;
+}
+
+/* Nftables set/list widgets inside badges stay on the normal text line */
+.ifacebadge .nft-set,
+.ifacebadge .nft-list,
+.ifacebadge .nft-set-items,
+.ifacebadge .nft-list-items {
+    vertical-align: top;
+}
+
+/* Badges with set/list widgets center all inline parts vertically */
+.ifacebadge:has(.nft-set, .nft-list),
+.ifacebadge .nft-set {
+    display: inline-flex;
+    align-items: center;
+    gap: .25em;
+}
+
+.ifacebadge:has(.nft-set, .nft-list) > * {
+    align-self: center;
+}
+
+/* Center badge icons on the first line of text */
+.ifacebadge > img {
+    vertical-align: -4px;
+}
+
+/* Associated Stations AP badges keep a fixed 16px icon */
+.assoclist .ifacebadge[data-ifname] > img {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+/* Icon + text badges: icon top-left, text block beside it */
+.ifacebadge:has(> img + span) {
+    display: inline-flex;
+    align-items: flex-start;
+}
+
+.ifacebadge:has(> img + span) > img {
+    flex: 0 0 auto;
+}
+
+/* Center the first text line on the icon */
+.ifacebadge:has(> img + span) > span {
+    display: block;
+    padding-top: 2px;
+}
+
+.ifacebadge-active {
+    border-color: #000000;
+    font-weight: bold;
+}
+
+.ifacebox > * {
+    padding: 2px;
+}
+
+.td > .ifacebadge, .td > .zonebadge {
+    margin: 0;
+    vertical-align: baseline;
+}
+
+.network-status-table {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 0;
+}
+
+.network-status-table .ifacebox {
+    margin: .25em;
+    font-size: 90%;
+    flex-grow: 1;
+}
+
+.network-status-table .ifacebox-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    padding: .5em;
+}
+
+.network-status-table .ifacebox-body > span {
+    flex: 10 10 auto;
+}
+
+.network-status-table .ifacebox-body > div {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.ifacebadge.large, .network-status-table .ifacebox-body .ifacebadge {
+    flex: 1;
+    padding: .5em;
+    min-width: 220px;
+    white-space: nowrap;
+}
+
+.network-status-table .ifacebox-body .ifacebadge {
+    margin: .5em 0 0 0;
+}
+
+#dsl_status_table .ifacebox-body > span > strong {
+    display: inline-block;
+    min-width: 35%;
+}
+
+.zonebadge {
+    padding: 2px;
+    display: inline-block;
+    align-items: center;
+    white-space: nowrap;
+    border-radius: 3px;
+}
+
+.zonebadge > em, .zonebadge > strong {
+    margin: 3px;
+}
+
+.zonebadge input {
+    width: 6em;
+    height: 1.5em;
+}
+
+.zonebadge .ifacebadge, .cbi-dropdown .ifacebadge {
+    margin: 1px;
+}
+
+.zonebadge .ifacebadge img, .zonebadge .ifacebadge em, .cbi-dropdown .ifacebadge img, .cbi-dropdown .ifacebadge em {
+    margin: 0 1px;
+}
+
+.zonebadge-empty {
+    border: 1px dashed #AAAAAA;
+    color: #AAAAAA;
+    font-style: italic;
+    font-size: smaller;
+}
+
+.uci-change-list {
+    font-family: var(--font-mono);
+}
+
+.uci-change-list ins, .uci-change-legend-label ins,
+.uci-change-list del, .uci-change-legend-label del,
+.uci-change-list var, .uci-change-legend-label var {
+    text-decoration: none;
+    display: block;
+    font-style: normal;
+    padding: 2px;
+}
+
+.uci-change-list ins, .uci-change-legend-label ins {
+    border: 1px solid #00FF00;
+    background-color: #CCFFCC;
+}
+
+.uci-change-list del, .uci-change-legend-label del {
+    border: 1px solid #FF0000;
+    background-color: #FFCCCC;
+}
+
+.uci-change-list var, .uci-change-legend-label var {
+    border: 1px solid #CCCCCC;
+    background-color: #EEEEEE;
+}
+
+.uci-change-list var ins, .uci-change-list var del {
+    border: none;
+    white-space: pre;
+    font-style: normal;
+    padding: 0px;
+}
+
+.uci-change-legend {
+    padding: 5px;
+}
+
+.uci-change-legend-label {
+    width: 150px;
+    float: left;
+    font-size: 80%;
+}
+
+.uci-change-legend-label>ins, .uci-change-legend-label>del, .uci-change-legend-label>var {
+    float: left;
+    margin-right: 4px;
+    width: 10px;
+    height: 10px;
+    display: block;
+}
+
+.uci-change-legend-label var ins, .uci-change-legend-label var del {
+    line-height: 6px;
+    border: none;
+}
+
+/* ------------------------------------------------------------------
+ * Modern LuCI compatibility
+ * ------------------------------------------------------------------ */
+#maincontent {
+    min-height: 400px;
+}
+
+.loginpage .luci {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    text-align: left;
+}
+
+.loginpage #maincontent {
+    min-height: 0;
+}
+
+#loginform .cbi-value-field input {
+    width: 70%;
+}
+
+#loginform .cbi-page-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5em;
+}
+
+#loginform .cbi-page-actions input {
+    float: none;
+    margin-left: 0;
+}
+
+.cbi-dropdown {
+    display: inline-flex;
+    cursor: pointer;
+    height: auto;
+    position: relative;
+    padding: 0;
+    white-space: nowrap;
+    word-wrap: normal;
+}
+
+.cbi-dropdown:not(.btn):not(.cbi-button) {
+    width: 70%;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: #eeeeee;
+    border: 1px solid #000000;
+    color: #000000;
+}
+
+/* Keep the dropdown arrow at the right edge when an empty control is widened */
+.cbi-dropdown[empty]:not(.btn):not(.cbi-button) > .open {
+    margin-left: auto;
+}
+
+/* Table cell and dynamic-list dropdowns fill the available width */
+.table.cbi-section-table .td .cbi-dropdown:not(.btn):not(.cbi-button) {
+    width: 100%;
+    min-width: 8em;
+    max-width: 14em;
+}
+
+.td > .cbi-dropdown:not(.btn):not(.cbi-button),
+.cbi-dynlist > .add-item > .cbi-dropdown {
+    width: 100%;
+}
+
+.cbi-dropdown > ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    display: flex;
+    width: 100%;
+}
+
+.cbi-dropdown > ul.preview {
+    display: none;
+}
+
+.cbi-dropdown > .open, .cbi-dropdown > .more {
+    flex-grow: 0;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    line-height: 2em;
+    padding: 0 .3em;
+}
+
+.cbi-dropdown.btn > .open, .cbi-dropdown.cbi-button > .open {
+    padding: 0 .5em;
+    margin-left: .5em;
+    border-left: 1px solid;
+}
+
+.cbi-dropdown > .more,
+.cbi-dropdown:not(.btn):not(.cbi-button) > ul > li[placeholder] {
+    color: #666666;
+}
+
+.cbi-dropdown > .more {
+    display: none;
+}
+
+.cbi-dropdown > ul > li {
+    display: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 1;
+    flex-grow: 1;
+    align-items: center;
+    align-self: center;
+    color: inherit;
+}
+
+.cbi-dropdown > ul.dropdown > li, .cbi-dropdown:not(.btn):not(.cbi-button) > ul > li {
+    min-height: 20px;
+    padding: .25em;
+    color: #000000;
+}
+
+.cbi-dropdown > ul > li[display]:not([display="0"]) {
+    border-left: 1px solid #999999;
+}
+
+.cbi-dropdown[empty] > ul {
+    max-width: 1px;
+}
+
+.cbi-dropdown > ul > li > form {
+    display: none;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+}
+
+.cbi-dropdown > ul > li > form > input[type="checkbox"] {
+    margin: 0 .25em 0 0;
+}
+
+.cbi-dropdown > ul > li img {
+    width: 16px;
+    height: 16px;
+    margin-right: .25em;
+    vertical-align: middle;
+}
+
+.cbi-dropdown > ul > li input[type="text"] {
+    height: 20px;
+}
+
+.cbi-dropdown[open] > ul.dropdown {
+    display: block;
+    background: #ffffff;
+    border: 1px solid #918e8c;
+    box-shadow: 0 0 4px #918e8c;
+    position: absolute;
+    z-index: 1100;
+    max-width: none;
+    min-width: 100%;
+    width: auto;
+    overflow-y: auto;
+}
+
+.cbi-dropdown > ul > li[display], .cbi-dropdown[open] > ul.preview, .cbi-dropdown[open] > ul.dropdown > li,
+.cbi-dropdown[multiple][more] > .more, .cbi-dropdown[multiple][empty] > .more {
+    flex-grow: 1;
+    display: flex;
+}
+
+.cbi-dropdown[empty]:not([multiple]) > ul > li,
+.cbi-dropdown[optional][open] > ul.dropdown > li[placeholder] {
+    display: block;
+}
+
+/* Custom-entry input at the end of a dropdown fills the menu width */
+.cbi-dropdown[open] > ul.dropdown > li > input.create-item-input:first-child:last-child,
+.cbi-dropdown[open] > ul.dropdown > li > label > input.create-item-input {
+    width: 100%;
+}
+
+.cbi-dropdown[open] > ul.dropdown > li > label:has(> input.create-item-input) {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+#modal_overlay {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 900;
+    overflow: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .125s ease-in;
+}
+
+.modal {
+    width: 90%;
+    margin: 5em auto;
+    min-height: 32px;
+    max-width: 600px;
+    min-width: 270px;
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid #999999;
+    box-shadow: 0 0 3px #cccccc;
+    padding: 0 0.5em 0 0.5em;
+}
+
+.modal > * {
+    line-height: normal;
+    margin-bottom: .5em;
+    max-width: 100%;
+}
+
+.modal > pre, .modal > textarea {
+    white-space: pre-wrap;
+    overflow: auto;
+    width: 100%;
+}
+
+.modal > .button-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.modal > .button-row > button:not(:last-of-type) {
+    margin-right: .5em;
+}
+
+.modal > .button-row > button:first-of-type {
+    margin-right: auto;
+}
+
+/* Modal action buttons stay compact and align to the right */
+.modal .right > .btn {
+    display: inline-block;
+}
+
+/* Configuration / Changes modal: remove inner frame and align action row */
+.modal.uci-dialog > .cbi-section {
+    border: none;
+    padding: 0;
+}
+
+.modal.uci-dialog .button-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5em;
+}
+
+.modal.uci-dialog .button-row > .cbi-button-reset {
+    order: 2;
+}
+
+.modal.uci-dialog .button-row > .cbi-dropdown {
+    order: 3;
+}
+
+body.modal-overlay-active {
+    overflow: hidden;
+    height: 100vh;
+}
+
+body.modal-overlay-active #modal_overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+#modal_overlay > .modal.uci-dialog, #modal_overlay > .modal.cbi-modal {
+    max-width: 900px;
+}
+
+.cbi-tooltip-container {
+    cursor: help;
+}
+
+.cbi-tooltip {
+    position: absolute;
+    z-index: 1000;
+    left: -10000px;
+    box-shadow: 0 0 2px #999999;
+    border: 1px solid #999999;
+    background: #ffffe0;
+    color: #000000;
+    white-space: pre;
+    padding: 2px 5px;
+    opacity: 0;
+    transition: opacity .25s ease-in;
+}
+
+.cbi-tooltip-container:hover .cbi-tooltip:not(:empty) {
+    left: auto;
+    opacity: 1;
+}
+
+/* Unified tree menu in the left sidebar */
+ul.tabmenu li.tabmenu-lv1 > a {
+    font-weight: bold;
+}
+
+ul.tabmenu li.tabmenu-lv2 {
+    background: #2f3d40;
+}
+
+ul.tabmenu li.tabmenu-lv3 {
+    background: #3a4a4e;
+}
+
+/* Status page progress bars */
+.cbi-progressbar {
+    position: relative;
+    min-width: 170px;
+    height: 8px;
+    margin: 1.4em 0 4px 0;
+    background: #dddddd;
+    border: 1px solid #666666;
+}
+
+.cbi-progressbar > div {
+    height: 100%;
+    width: 0%;
+    background: #5a757c;
+    transition: width .25s ease-in;
+}
+
+.cbi-progressbar::before {
+    position: absolute;
+    top: -1.4em;
+    left: 0;
+    content: attr(title);
+    white-space: pre;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #000000;
+}
+
+/* Tabbed CBI sections: hide inactive panes completely */
+:is(#maincontent, #modal_overlay) [data-tab-title]:not([data-tab-active="true"]) {
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+[data-tab-active="true"] {
+    height: auto;
+    opacity: 1;
+    overflow: visible;
+    transition: opacity .25s ease-in;
+}
+
+/* Buttons: give the old theme's flat gray/teal look to current LuCI controls */
+button, input[type=submit], input[type=reset], input[type=button],
+input.cbi-button, input.btn, .btn, .cbi-button {
+    background: #eeeeee;
+    border: 1px solid #999999;
+    color: #000000;
+    padding: 3px 9px;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.2;
+    cursor: pointer;
+    box-sizing: border-box;
+    vertical-align: middle;
+    white-space: nowrap;
+    word-wrap: normal;
+}
+
+button:hover, input[type=submit]:hover, input[type=reset]:hover, input[type=button]:hover,
+input.cbi-button:hover, input.btn:hover, .btn:hover, .cbi-button:hover {
+    background: #ffffff;
+    border-color: #666666;
+}
+
+button:active, input[type=submit]:active, input[type=reset]:active, input[type=button]:active,
+input.cbi-button:active, input.btn:active, .btn:active, .cbi-button:active {
+    background: #dddddd;
+}
+
+/* Primary/apply and important actions use the dark theme slate */
+.cbi-button-apply, .cbi-button.important {
+    background: #3a4a4e;
+    border-color: #1f2d30;
+    color: #ffffff;
+}
+
+.cbi-button-apply:hover, .cbi-button.important:hover {
+    background: #4a6065;
+    border-color: #1f2d30;
+}
+
+/* Delete/positive actions use the XEye teal accent */
+.cbi-button-remove, .cbi-button-delete, .cbi-button-positive {
+    background: #5a757c;
+    border-color: #263235;
+    color: #ffffff;
+}
+
+.cbi-button-remove:hover, .cbi-button-delete:hover, .cbi-button-positive:hover {
+    background: #6c8b92;
+    border-color: #263235;
+}
+
+.cbi-button-negative, .cbi-button.important.cbi-button-negative {
+    background: #b54848;
+    border-color: #7a2c2c;
+    color: #ffffff;
+}
+
+.cbi-button-negative:hover, .cbi-button.important.cbi-button-negative:hover {
+    background: #c65a5a;
+    border-color: #7a2c2c;
+}
+
+.cbi-dropdown.btn, .cbi-dropdown.cbi-button {
+    min-height: 22px;
+    align-items: center;
+    padding: 0 0 0 9px;
+}
+
+.cbi-page-actions {
+    position: relative;
+    z-index: 10;
+    overflow: visible;
+}
+
+/* Rich dropdown labels: short label when closed, title + help text when open */
+.cbi-dropdown > ul > li .hide-open {
+    display: initial;
+}
+
+.cbi-dropdown > ul > li .hide-close {
+    display: none;
+}
+
+.cbi-dropdown[open] > ul.dropdown > li .hide-open {
+    display: none;
+}
+
+.cbi-dropdown[open] > ul.dropdown > li .hide-close {
+    display: initial;
+}
+
+/* Page action buttons: keep Save, Reset and Save & Apply at the same height */
+.cbi-page-actions button.cbi-button, .cbi-page-actions input.cbi-button,
+.modal.uci-dialog .button-row button.cbi-button, .modal.uci-dialog .button-row input.cbi-button {
+    height: 24px;
+    min-height: 24px;
+    padding-top: 0;
+    padding-bottom: 0;
+    box-sizing: border-box;
+    line-height: 22px;
+}
+
+.cbi-page-actions .cbi-dropdown,
+.modal.uci-dialog .button-row .cbi-dropdown {
+    height: 24px;
+    min-height: 24px;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* Rich dropdown: make the selected entry visible */
+.cbi-dropdown[open] > ul.dropdown > li[selected] {
+    background: #5a757c;
+    color: #ffffff;
+}
+
+.cbi-dropdown[open] > ul.dropdown > li:hover, .cbi-dropdown[open] > ul.dropdown > li.focus {
+    background: #d8e8f0;
+    color: #000000;
+}
+
+.cbi-dropdown[open] > ul.dropdown > li[selected]:hover, .cbi-dropdown[open] > ul.dropdown > li[selected].focus {
+    background: #7a9bAc;
+    color: #ffffff;
+}
+
+/* Section titles sit on the section border like a group box / fieldset legend */
+.cbi-section:has(> .cbi-title) {
+    position: relative;
+    border: none;
+    background: #ffffff;
+    margin: 0;
+    padding: 2.5em 1em 0.5em 1em;
+}
+
+/* Titled sections that start with a table: keep the first row closer to the title */
+.cbi-section:has(> .cbi-title):has(> div > .table:first-child) {
+    padding-top: 2.25em;
+}
+
+.cbi-section:has(> .cbi-title) > div > .table:first-child {
+    margin-top: 0;
+}
+
+.cbi-section:has(> .cbi-title)::before {
+    content: "";
+    position: absolute;
+    top: 1em;
+    right: 0.5em;
+    bottom: 0;
+    left: 0.5em;
+    border: 1px solid var(--cbi-line);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.cbi-section:has(> .cbi-title) > .cbi-title {
+    position: absolute;
+    top: 0.1em;
+    left: 1em;
+    right: 1em;
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    line-height: 1.2;
+    z-index: 2;
+}
+
+.cbi-section:has(> .cbi-title) > .cbi-title > h3 {
+    display: block !important;
+    width: fit-content;
+    margin: 0;
+    padding: 0 0.5em;
+    background: #ffffff;
+    font-weight: bold;
+    font-style: normal;
+    line-height: 1.3;
+    color: #333333;
+}
+
+.cbi-section:has(> .cbi-title) > .cbi-title > h3 > .label {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: auto;
+    min-width: 0 !important;
+    margin: 0;
+    padding: 0 0.5em;
+    background: #ffffff;
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+/* Hidden status sections: collapse to the frame top line only */
+.cbi-section:has(> .cbi-title):has(> .cbi-title > h3 > .label[data-style="active"]) {
+    padding: 1.75em 1em 0;
+}
+
+.cbi-section:has(> .cbi-title):has(> .cbi-title > h3 > .label[data-style="active"])::before {
+    bottom: auto;
+    height: 0;
+    border: none;
+    border-top: 1px solid var(--cbi-line);
+}
+
+/* Associated stations and lease tables: keep short columns on one line;
+ * the IPv6 address column is allowed to wrap normally. */
+.assoclist .td, .assoclist .th,
+#status_leases4 tr > th, #status_leases4 tr > td, #lease4_status_table tr > th, #lease4_status_table tr > td,
+#status_leases6 tr > th, #status_leases6 tr > td:not(:nth-child(3)), #status_self_generated tr > th, #status_self_generated tr > td:not(:nth-child(3)), #lease6_status_table tr > th, #lease6_status_table tr > td:not(:nth-child(3)), #self_generated_status_table tr > th, #self_generated_status_table tr > td:not(:nth-child(3)) {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+.assoclist .ifacebadge {
+    max-width: 100%;
+}
+
+/* Form controls: text inputs and selects use the same control height */
+input[type=text], input[type=password], input.cbi-input-text, select {
+    height: 24px;
+    min-height: 24px;
+    box-sizing: border-box;
+    padding: 2px 4px;
+    border: 1px solid #000000;
+    background: #eeeeee;
+    color: #000000;
+    font-size: 12px;
+    line-height: 18px;
+}
+
+/* Dynamic lists: existing items look like text fields, with a remove button beside */
+.cbi-dynlist,
+.cbi-dynlist > .item,
+.cbi-dynlist > .add-item {
+    display: flex;
+    align-items: stretch;
+}
+
+.cbi-dynlist {
+    flex-direction: column;
+    width: 70%;
+    max-width: 100%;
+    min-height: 24px;
+}
+
+.cbi-dynlist > .item {
+    margin-bottom: 4px;
+    min-height: 24px;
+    cursor: move;
+    user-select: text;
+}
+
+.cbi-dynlist > .item > span,
+.cbi-dynlist > .item:not(:has(> span)) {
+    display: block;
+    padding: 2px 5px;
+    border: 1px solid #000000;
+    background: #eeeeee;
+    color: #000000;
+    font-size: 12px;
+    line-height: 18px;
+    min-height: 24px;
+    box-sizing: border-box;
+    word-break: break-all;
+}
+
+.cbi-dynlist > .item > span {
+    flex: 1 1 auto;
+    min-width: 0;
+    pointer-events: none;
+}
+
+.cbi-dynlist > .item::after {
+    content: "×";
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 3px;
+    padding: 0 9px;
+    border: 1px solid #263235;
+    background: #5a757c;
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 1.2;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+/* SSH key entries: boxed content with the remove button beside it */
+.cbi-dynlist > .item:not(:has(> span)) {
+    position: relative;
+    margin-right: 30px;
+}
+
+.cbi-dynlist > .item:not(:has(> span))::after {
+    position: absolute;
+    top: -1px;
+    bottom: -1px;
+    left: calc(100% + 4px);
+    right: auto;
+    margin-left: 0;
+}
+
+.cbi-dynlist > .add-item > input {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+}
+
+.cbi-dynlist > .add-item > .cbi-button,
+.cbi-value-field div:has(> input + button.cbi-button-neutral) > button.cbi-button-neutral {
+    margin: 0 0 0 3px;
+}
+
+/* File upload browser: basic layout adapted from the Bootstrap theme */
+.cbi-filebrowser {
+    display: flex;
+    flex-direction: column;
+    min-width: 210px;
+    max-width: 100%;
+    box-sizing: border-box;
+    border: 0 solid #cccccc;
+    background: #ffffff;
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.cbi-filebrowser.open {
+    opacity: 1;
+    height: auto;
+    overflow: visible;
+    border-width: 1px;
+    transition: opacity .25s ease-in;
+}
+
+.cbi-filebrowser > p,
+.cbi-filebrowser > ul,
+.cbi-filebrowser > div {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: .25em .25em 0 .25em;
+    padding: 0 0 .25em 0;
+    white-space: nowrap;
+    border-bottom: 1px solid #cccccc;
+}
+
+.cbi-filebrowser > .right {
+    overflow: visible;
+    white-space: normal;
+    border-bottom: none;
+}
+
+.cbi-filebrowser > .right > .btn {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.cbi-filebrowser .cbi-button-positive {
+    margin-right: .25em;
+}
+
+.cbi-filebrowser > ul > li {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    min-height: 22px;
+}
+
+.cbi-filebrowser > ul > li:hover {
+    background: #f5f5f5;
+}
+
+.cbi-filebrowser > ul > li > div:first-child {
+    flex: 10;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cbi-filebrowser > ul > li > div:last-child {
+    flex: 3;
+    text-align: right;
+}
+
+.cbi-filebrowser > ul > li > div:last-child > button {
+    padding: .125em .25em;
+    margin: 1px 0 1px .25em;
+}
+
+.cbi-filebrowser .upload {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 0 -.125em .25em -.125em;
+    padding: 0 0 .125em 0;
+    border-bottom: 1px solid #cccccc;
+}
+
+.cbi-filebrowser .upload > * {
+    margin: .125em;
+    flex: 1;
+}
+
+.cbi-filebrowser .upload > .btn {
+    flex-basis: 60px;
+}
+
+.cbi-filebrowser .upload > div {
+    flex: 10;
+    min-width: 150px;
+}
+
+.cbi-filebrowser .upload > div > input {
+    display: block;
+    width: 100%;
+}
+
+/* Table header, zebra rows and hover backgrounds */
+.table .tr:first-child .th, .tr.table-titles, .tr.cbi-section-table-titles, .thead .tr {
+    background: #e8e8e8;
+    font-weight: bold;
+}
+
+.table.cbi-section-table .tr:hover .td, .table.cbi-section-table .tr:hover .th {
+    background: #eef4f8;
+}
+
+/* Bootstrap-like h4: slightly larger with breathing room */
+:is(.maincontent, .modal) h4 {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: bold;
+    font-style: normal;
+    line-height: 1.4;
+    margin: 0.5em 0;
+    color: #333333;
+}
+
+/* Use Bootstrap's system font stacks for form controls too */
+label, input, button, select {
+    font-family: var(--font-sans);
+}
+
+/* Checkbox help text stays on the same line as the checkbox */
+.cbi-value-field > .cbi-checkbox {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    min-height: 24px;
+    margin-right: 0.5em;
+    vertical-align: middle;
+}
+
+.cbi-value-field > .cbi-checkbox + .cbi-value-description {
+    display: inline;
+    margin: 0 0 0 1.25em;
+    vertical-align: middle;
+}
+
+/* Login page details: yellow admin link and field icons */
+#loginform .cbi-input-user, #loginform .cbi-input-password {
+    background-repeat: no-repeat;
+    background-position: 4px center;
+    background-size: 14px 14px;
+    padding-left: 22px;
+}
+
+#loginform .cbi-input-user {
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><circle cx='8' cy='4.5' r='3' fill='%235a757c'/><path d='M2 15c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z' fill='%235a757c'/></svg>");
+}
+
+#loginform .cbi-input-password {
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><circle cx='4.5' cy='8' r='3.2' fill='none' stroke='%235a757c' stroke-width='1.6'/><path d='M7.7 8h7M12.7 8v3M15 8v2' fill='none' stroke='%235a757c' stroke-width='1.6'/></svg>");
+}
+
+/* Align the checkbox help icon with its inline text */
+.cbi-value-field > .cbi-checkbox + .cbi-value-description::before {
+    top: 0.1em;
+    transform: none;
+}
+
+/* Section frames: use one frame per form section */
+.cbi-section > .cbi-section-node,
+div:not(.cbi-section) > .cbi-section-node {
+    border: none;
+}
+
+/* Form sections with a direct node use the node as the inner frame;
+ * titled nodes with only raw content, raw table-only nodes and nodes
+ * with their own subheading keep only the outer section frame */
+.cbi-section:has(> .cbi-section-node):not(:has(> h3, > .cbi-title, > .cbi-section-node h4)):not(:has(> .cbi-section-node > h3)):not(:has(> .cbi-section-node > table.table:only-child)) > .cbi-section-node,
+.cbi-section:has(> h3):has(> .cbi-section-node):not(:has(> .cbi-title, > .cbi-section-node h4)):not(:has(> .cbi-section-node > h3)):has(> .cbi-section-node .cbi-value-title, > .cbi-section-node .cbi-value-field) > .cbi-section-node {
+    border: 1px solid var(--cbi-line);
+}
+
+/* Option rows before an embedded subheading keep their own inner frame */
+.cbi-section:has(> .cbi-section-node > h3) > .cbi-section-node > .cbi-value:has(~ h3) {
+    border-left: 1px solid var(--cbi-line);
+    border-right: 1px solid var(--cbi-line);
+}
+
+.cbi-section:has(> .cbi-section-node > h3) > .cbi-section-node > .cbi-value:first-child:has(~ h3) {
+    border-top: 1px solid var(--cbi-line);
+}
+
+/* Untitled form sections: the node is the only frame */
+.cbi-section:has(> .cbi-section-node):not(:has(> h3, > .cbi-title, > .cbi-section-node h4)) {
+    border: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Titled form sections: keep both frames with a gap between them */
+.cbi-section:has(> h3):has(> .cbi-section-node):not(:has(> .cbi-section-node h4)) {
+    padding-bottom: 0.5em;
+}
+
+/* Framed content without a heading or standard field row needs top breathing room */
+.cbi-map > .cbi-section:not(:has(> h3, > .cbi-title, > .cbi-section-node)),
+.cbi-value:not(:first-child) > .cbi-section > .cbi-section-descr:first-child {
+    padding-top: var(--cbi-tab-content-gap);
+}
+
+/* Raw-content rows and raw custom form values get even padding */
+.cbi-section-node > .cbi-value:not(:has(.cbi-value-title, .cbi-value-field, .cbi-section, table, textarea, input, select, button, ul, ol)),
+.cbi-section-node > .cbi-value:not(:has(.cbi-value-title, .cbi-value-field)):has(.cbi-section-node) {
+    padding: var(--cbi-tab-content-gap) 1em;
+}
+
+.cbi-section-node > .cbi-value:not(:has(.cbi-value-title, .cbi-value-field, .cbi-section, table, textarea, input, select, button, ul, ol)) > div > :last-child {
+    margin-bottom: 0;
+}
+
+.cbi-section-node > .cbi-value:not(:has(.cbi-value-title, .cbi-value-field)):has(.cbi-section-node) textarea {
+    margin-left: 0;
+    box-sizing: border-box;
+}
+
+/* Drop the last visible row separator; ignore trailing off-screen .hidden rows */
+.cbi-section:has(> .cbi-section-node):not(:has(> .cbi-title, > .cbi-section-node h4)):has(> h3) > .cbi-section-node .cbi-value:not(.hidden):not(:has(~ :not(.hidden))),
+.cbi-section:has(> .cbi-section-node):not(:has(> h3, > .cbi-title, > .cbi-section-node h4)) > .cbi-section-node > [data-tab-active="true"] > .cbi-value:not(.hidden):not(:has(~ :not(.hidden))),
+.cbi-section:has(> .cbi-section-node):not(:has(> h3, > .cbi-title, > .cbi-section-node h4)) > .cbi-section-node > .cbi-value:not(.hidden):not(:has(~ :not(.hidden))),
+.cbi-section:has(> .cbi-section-node):not(:has(> h3, > .cbi-title, > .cbi-section-node h4)) > .cbi-section-node > :last-child > .cbi-value:not(.hidden):not(:has(~ :not(.hidden))) {
+    border-bottom: none;
+}
+
+/* Nested sections and nodes use the outer node frame only */
+.cbi-section:has(> .cbi-section-node):not(:has(> h3, > .cbi-title, > .cbi-section-node h4)) > .cbi-section-node > [data-tab-active="true"] :is(.cbi-section, .cbi-section-node),
+.cbi-section:has(> .cbi-section-node):not(:has(> h3, > .cbi-title, > .cbi-section-node h4)) > .cbi-section-node > .cbi-value > .cbi-section,
+.cbi-value > .cbi-section-node,
+.cbi-value > output > .cbi-section-node {
+    border: none;
+}
+
+/* Direct tab rows and their nodes stay attached to the same frame line */
+.cbi-section > ul.cbi-tabmenu + .cbi-section-node {
+    clear: none;
+}
+
+/* Remove buttons sharing a direct tab row align with the tab box */
+.cbi-section > .cbi-section-remove:has(+ ul.cbi-tabmenu) {
+    margin-top: calc(-1 * var(--cbi-tab-overhang));
+}
+
+.cbi-section > .cbi-section-node ~ .cbi-section-remove:has(+ ul.cbi-tabmenu) {
+    margin-top: calc(var(--cbi-tab-gap-nested) - var(--cbi-tab-overhang));
+}
+
+.cbi-section > .cbi-section-remove:has(+ ul.cbi-tabmenu) .cbi-button {
+    line-height: 14px;
+}
+
+/* Nested tab sections keep a small gap above the row; the section background fills it */
+:is(.cbi-map-tabbed, .cbi-section-node-tabbed) .cbi-section:has(> ul.cbi-tabmenu) {
+    padding-top: var(--cbi-tab-gap);
+}
+
+/* The section node border adds 1px; keep nested and repeated row gaps visually equal */
+.cbi-map-tabbed .cbi-section-node-tabbed .cbi-section:has(> ul.cbi-tabmenu) {
+    padding-top: var(--cbi-tab-gap-nested);
+}
+
+.cbi-section > .cbi-section-node ~ ul.cbi-tabmenu {
+    margin-top: var(--cbi-tab-gap-nested);
+}
+
+/* Keep the innermost tab row on the node frame line */
+.cbi-section-node-tabbed .cbi-section > ul.cbi-tabmenu {
+    position: relative;
+    margin-left: -1px;
+}
+
+/* Draw the innermost tab row bottom line to the right */
+.cbi-section-node-tabbed .cbi-section > ul.cbi-tabmenu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background-color: var(--cbi-line);
+    pointer-events: none;
+}
+
+/* Space tab content away from the tab row; plain pane padding goes inside the node frame */
+.cbi-section-node-tabbed .cbi-section > ul.cbi-tabmenu + .cbi-section-node,
+:is(.cbi-map, .cbi-map-tabbed) > .cbi-section > .cbi-section-node-tabbed > [data-tab-active="true"] > .cbi-value:first-child > .cbi-section:first-child:not(:has(> ul.cbi-tabmenu)),
+ul.cbi-tabmenu + div > .cbi-section[data-tab-active="true"]:not(:has(> ul.cbi-tabmenu)):not(:has(> .cbi-section-node)),
+ul.cbi-tabmenu + div > .cbi-section[data-tab-active="true"]:not(:has(> ul.cbi-tabmenu)):is(:has(> h3), :has(> .cbi-title), :has(> .cbi-section-node h4)),
+ul.cbi-tabmenu + div > .cbi-section[data-tab-active="true"]:not(:has(> ul.cbi-tabmenu)):has(> .cbi-section-node):not(:has(> h3, > .cbi-title, > .cbi-section-node h4)) > .cbi-section-node {
+    padding-top: var(--cbi-tab-content-gap);
+}
+
+/* Root section tabs sit on the page background; content below the row stays white */
+.cbi-map > .cbi-section:has(> ul.cbi-tabmenu):not(:has(> h3, > .cbi-title, > .cbi-section-node h4)) {
+    background: linear-gradient(to bottom, transparent 0, transparent 19px, #ffffff 19px);
+}
+
+/* Active tab covers the line beneath it without touching the left border */
+ul.cbi-tabmenu li.cbi-tab > a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 3px;
+    background-image: linear-gradient(to bottom, #ffffff 0, #ffffff 1px, var(--cbi-tab-cover) 1px, var(--cbi-tab-cover) 100%);
+    clip-path: polygon(1px 0, calc(100% - 1px) 0, calc(100% - 1px) 1px, 100% 1px, 100% 100%, 0 100%, 0 1px, 1px 1px);
+    pointer-events: none;
+}
+
+/* Cover the active tab's bottom-right border pixel to reveal the frame line */
+ul.cbi-tabmenu li.cbi-tab > a::before {
+    content: "";
+    position: absolute;
+    right: -1px;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    background: var(--cbi-line);
+}
+
+/* Map tabs above a nested tab row extend the left frame */
+.cbi-map:has(> .cbi-map-tabbed > .cbi-section[data-tab-active="true"] .cbi-tabmenu) > ul.cbi-tabmenu {
+    position: relative;
+}
+
+.cbi-map:has(> .cbi-map-tabbed > .cbi-section[data-tab-active="true"] .cbi-tabmenu) > ul.cbi-tabmenu::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    bottom: -1px;
+    left: 0;
+    width: 1px;
+    background-color: var(--cbi-line);
+    pointer-events: none;
+}
+
+/* Extend the side frame through the section tab row down to the form bottom */
+.cbi-map-tabbed > .cbi-section[data-tab-active="true"] > ul.cbi-tabmenu + .cbi-section-node-tabbed {
+    position: relative;
+}
+
+.cbi-map-tabbed > .cbi-section[data-tab-active="true"] > ul.cbi-tabmenu + .cbi-section-node-tabbed::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    top: calc(-1 * var(--cbi-tab-gap) - 20px);
+    bottom: 0;
+    border: 1px solid var(--cbi-line);
+    border-bottom: none;
+    pointer-events: none;
+}
+
+/* Plain tab panes: remove inner section frames and row separators */
+ul.cbi-tabmenu + div > .cbi-section[data-tab-active="true"]:not(:has(> ul.cbi-tabmenu)) .cbi-section {
+    border: none;
+}
+
+ul.cbi-tabmenu + div > .cbi-section[data-tab-active="true"]:not(:has(> ul.cbi-tabmenu)) > .cbi-section-node > .cbi-value:not(:has(> .cbi-value-title, > .cbi-value-field)) {
+    border-bottom: none;
+}
+
+/* Align headingless table sections with the full-width pane tables */
+ul.cbi-tabmenu + div > .cbi-section[data-tab-active="true"]:not(:has(> ul.cbi-tabmenu)) > .cbi-section-node > .cbi-value > .cbi-section:not(:has(> h3, > .cbi-title)) {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Loading spinner */
+.spinning {
+    position: relative;
+    padding-left: 30px;
+}
+
+.spinning::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+    background: url("../resources/icons/loading.svg") center / contain no-repeat;
+    pointer-events: none;
+}
+
+.notice {
+    padding: 1.25em 0 0 1em;
+}
+
+.notice.spinning::before {
+    left: 1em;
+}
+
+.notice.spinning > p {
+    margin-left: 30px;
+}

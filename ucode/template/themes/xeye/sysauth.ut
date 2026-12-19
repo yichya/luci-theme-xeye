@@ -1,0 +1,49 @@
+{#
+ LuCI xeye theme - login page
+ Licensed to the public under the Apache License 2.0.
+-#}
+
+{% include('header', { blank_page: true }) %}
+
+<form method="post" id="loginform">
+	{% if (fuser): %}
+	<div class="errorbox">
+		{{ _('Invalid username and/or password! Please try again.') }}
+	</div>
+	{% endif %}
+
+	<div class="cbi-map">
+		<h2 name="content">{{ _('Authorization Required') }}</h2>
+		<div class="cbi-map-descr">
+			{{ _('Please enter your username and password.') }}
+		</div>
+		<div class="cbi-section"><div class="cbi-section-node">
+			<div class="cbi-value">
+				<label class="cbi-value-title" for="luci_username">{{ _('Username') }}</label>
+				<div class="cbi-value-field">
+					<input class="cbi-input-text cbi-input-user" type="text" name="luci_username" id="luci_username" value="{{ entityencode(duser, true) }}" autocomplete="username">
+				</div>
+			</div>
+			<div class="cbi-value cbi-value-last">
+				<label class="cbi-value-title" for="luci_password">{{ _('Password') }}</label>
+				<div class="cbi-value-field">
+					<input class="cbi-input-text cbi-input-password" type="password" name="luci_password" id="luci_password" autocomplete="current-password">
+				</div>
+			</div>
+		</div></div>
+	</div>
+
+	<div class="cbi-page-actions">
+		<input type="reset" value="{{ _('Reset') }}" class="cbi-button cbi-button-reset">
+		<input type="submit" value="{{ _('Log in') }}" class="cbi-button cbi-button-apply">
+	</div>
+</form>
+
+<script>
+	var input = document.getElementById('luci_password');
+
+	if (input)
+		input.focus();
+</script>
+
+{% include('footer', { blank_page: true }) %}

@@ -1,0 +1,14 @@
+	<div class="clear"></div>
+	</div>
+	</td>
+	</tr>
+</table>
+</div>
+{% if (blank_page): %}
+<p class="luci">Powered by {{ version.luciname }} ({{ version.luciversion }})</p>
+{% endif %}
+{% if (!blank_page): %}
+<script>L.require('menu-xeye')</script>
+{% endif %}
+</body>
+</html>
